@@ -14,6 +14,7 @@ const defaultFilter: FilterState = {
   search: "",
   status: "",
   date: today,
+  standard: "",
 };
 
 const API_BASE = "https://absolutefoundationattend.rhaitech.online/api"; // Temporarily pointing to local backend to bypass the EC2 crash
@@ -429,11 +430,20 @@ export function useAttendance() {
 
       const matchStatus = !filter.status || r.status === filter.status;
 
-      return matchSearch && matchStatus;
+      const matchStandard = !filter.standard || r.student.standard === filter.standard;
+
+      return matchSearch && matchStatus && matchStandard;
     });
-  }, [records, filter.search, filter.status]);
+  }, [records, filter.search, filter.status, filter.standard]);
 
   const filteredSummary = useMemo(() => computeSummary(filtered), [filtered]);
+
+  const uniqueStandards = useMemo(() => {
+    const standards = records
+      .map((r) => r.student.standard)
+      .filter((s): s is string => !!s && s.trim() !== "");
+    return Array.from(new Set(standards)).sort();
+  }, [records]);
 
   const totalPages = Math.ceil(filtered.length / PER_PAGE);
   const paged = filtered.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
@@ -444,6 +454,7 @@ export function useAttendance() {
     summary: filteredSummary,
     filter,
     updateFilter,
+    standards: uniqueStandards,
     syncing,
     syncedAt,
     error,

@@ -83,7 +83,10 @@ export function AttendanceTable({
                         </div>
                         <div>
                           <p className="font-medium text-gray-900">{record.employeeName ?? record.student.name}</p>
-                          <p className="text-xs text-gray-400">{record.student.gender} · #{record.student.code}</p>
+                          <p className="text-xs text-gray-400">
+                            {record.student.standard ? `Class ${record.student.standard} · ` : ""}
+                            {record.student.gender} · #{record.student.code}
+                          </p>
                         </div>
                       </div>
                     </td>

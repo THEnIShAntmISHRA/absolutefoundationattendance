@@ -31,6 +31,7 @@ export default function AttendancePage() {
     deleteRecord,
     notifyWhatsApp,
     notifyingWhatsApp,
+    standards,
   } = useAttendance();
 
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -254,6 +255,7 @@ export default function AttendancePage() {
           onSync={() => sync(filter.date)}
           syncing={syncing}
           syncedAt={syncedAt}
+          standards={standards}
         />
 
         <AttendanceTable

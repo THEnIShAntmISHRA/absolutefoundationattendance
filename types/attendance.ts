@@ -60,4 +60,5 @@ export interface FilterState {
   search: string;
   status: AttendanceStatus | "";
   date: string;
+  standard?: string;
 }
